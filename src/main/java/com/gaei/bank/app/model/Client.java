@@ -14,13 +14,13 @@ public class Client {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String idTx;
-    private String tipoDocumento;
-    private String numeroDocumento;
-    private String primerNombre;
-    private String segundoNombre;
-    private String primerApellido;
-    private String segundoApellido;
-    private Integer telefono;
-    private String correElectronico;
+    private String txId;
+    private String documentType;
+    private String documentNumber;
+    private String firstName;
+    private String middleName;
+    private String lastName;
+    private String secondLastName;
+    private Integer phoneNumber;
+    private String email;
 }

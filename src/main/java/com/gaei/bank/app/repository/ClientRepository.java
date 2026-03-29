@@ -8,5 +8,5 @@ import java.util.Optional;
 
 @Repository
 public interface ClientRepository extends JpaRepository<Client, Long> {
-    Optional<Client> findByTipoDocumentoAndNumeroDocumento(String tipoDocumento, String numeroDocumento);
+    Optional<Client> findByDocumentTypeAndDocumentNumber(String documentType, String documentNumber);
 }

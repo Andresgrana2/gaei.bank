@@ -14,38 +14,38 @@ public class ClientService {
     private final ClientRepository clientRepository;
 
     @Transactional(readOnly = true)
-    public Client getClient(String tipoDocumento, String numeroDocumento) {
-        return findClientOrThrow(tipoDocumento, numeroDocumento);
+    public Client getClient(String documentType, String documentNumber) {
+        return findClientOrThrow(documentType, documentNumber);
     }
 
     public Client saveClient(Client client) {
-        clientRepository.findByTipoDocumentoAndNumeroDocumento(client.getTipoDocumento(), client.getNumeroDocumento())
+        clientRepository.findByDocumentTypeAndDocumentNumber(client.getDocumentType(), client.getDocumentNumber())
                 .ifPresent(c -> {
                     throw new ClientAlreadyExistsException(
-                            String.format("Cliente %s %s. Ya se encuentra registrado.", client.getTipoDocumento(), client.getNumeroDocumento())
+                            String.format("Cliente %s %s. Ya se encuentra registrado.", client.getDocumentType(), client.getDocumentNumber())
                     );
                 });
         return clientRepository.save(client);
     }
 
     public Client updateClient(Client clientWithNewData) {
-        Client existingClient = findClientOrThrow(clientWithNewData.getTipoDocumento(), clientWithNewData.getNumeroDocumento());
+        Client existingClient = findClientOrThrow(clientWithNewData.getDocumentType(), clientWithNewData.getDocumentNumber());
 
-        existingClient.setPrimerNombre(clientWithNewData.getPrimerNombre());
-        existingClient.setSegundoNombre(clientWithNewData.getSegundoNombre());
-        existingClient.setPrimerApellido(clientWithNewData.getPrimerApellido());
-        existingClient.setSegundoApellido(clientWithNewData.getSegundoApellido());
-        existingClient.setTelefono(clientWithNewData.getTelefono());
-        existingClient.setCorreElectronico(clientWithNewData.getCorreElectronico());
-        existingClient.setIdTx(clientWithNewData.getIdTx());
+        existingClient.setFirstName(clientWithNewData.getFirstName());
+        existingClient.setMiddleName(clientWithNewData.getMiddleName());
+        existingClient.setLastName(clientWithNewData.getLastName());
+        existingClient.setSecondLastName(clientWithNewData.getSecondLastName());
+        existingClient.setPhoneNumber(clientWithNewData.getPhoneNumber());
+        existingClient.setEmail(clientWithNewData.getEmail());
+        existingClient.setTxId(clientWithNewData.getTxId());
 
         return clientRepository.save(existingClient);
     }
 
-    private Client findClientOrThrow(String tipoDocumento, String numeroDocumento) {
-        return clientRepository.findByTipoDocumentoAndNumeroDocumento(tipoDocumento, numeroDocumento)
+    private Client findClientOrThrow(String documentType, String documentNumber) {
+        return clientRepository.findByDocumentTypeAndDocumentNumber(documentType, documentNumber)
                 .orElseThrow(() -> new ClientNotFoundException(
-                        String.format("Cliente %s %s. No se encuentra registrado.", tipoDocumento, numeroDocumento)
+                        String.format("Cliente %s %s. No se encuentra registrado.", documentType, documentNumber)
                 ));
     }
 }

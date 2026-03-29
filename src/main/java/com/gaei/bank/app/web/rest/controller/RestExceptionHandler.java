@@ -60,7 +60,7 @@ public class RestExceptionHandler {
             try {
                 HttpServletRequest servletRequest = servletWebRequest.getRequest();
                 if (servletRequest instanceof ContentCachingRequestWrapper wrapper && wrapper.getContentAsByteArray().length > 0) {
-                    return new ObjectMapper().readValue(wrapper.getContentAsByteArray(), ClientRequest.class).getIdTx();
+                    return new ObjectMapper().readValue(wrapper.getContentAsByteArray(), ClientRequest.class).getTxId();
                 }
             } catch (IOException e) {
                 log.warn("Could not extract idTx from request body", e);

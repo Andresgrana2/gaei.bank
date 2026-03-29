@@ -34,9 +34,9 @@ public class ClientController {
         Client client = clientMapper.clientRequestToClient(clientRequest);
         clientService.saveClient(client);
 
-        String successMsg = String.format("Cliente %s almacenado de forma exitosa.", clientRequest.getNumeroDocumento());
+        String successMsg = String.format("Cliente %s almacenado de forma exitosa.", clientRequest.getDocumentNumber());
         log.info("Response enviado: {}", successMsg);
-        return new ResponseEntity<>(new SuccessResponse(clientRequest.getIdTx(), successMsg), HttpStatus.OK);
+        return new ResponseEntity<>(new SuccessResponse(clientRequest.getTxId(), successMsg), HttpStatus.OK);
     }
 
     @PostMapping("/actualizarCliente")
@@ -46,16 +46,16 @@ public class ClientController {
         Client client = clientMapper.clientRequestToClient(clientRequest);
         clientService.updateClient(client);
 
-        String successMsg = String.format("Cliente %s actualizado de forma exitosa.", clientRequest.getNumeroDocumento());
+        String successMsg = String.format("Cliente %s actualizado de forma exitosa.", clientRequest.getDocumentNumber());
         log.info("Response enviado: {}", successMsg);
-        return new ResponseEntity<>(new SuccessResponse(clientRequest.getIdTx(), successMsg), HttpStatus.OK);
+        return new ResponseEntity<>(new SuccessResponse(clientRequest.getTxId(), successMsg), HttpStatus.OK);
     }
 
-    @GetMapping("/consultarCliente/{tipoDocumento}_{numeroDocumento}")
-    public ResponseEntity<Client> consultarCliente(@PathVariable String tipoDocumento, @PathVariable String numeroDocumento) {
-        log.info("Request recibido para consultarCliente: {} {}", tipoDocumento, numeroDocumento);
+    @GetMapping("/consultarCliente/{documentType}_{documentNumber}")
+    public ResponseEntity<Client> consultarCliente(@PathVariable String documentType, @PathVariable String documentNumber) {
+        log.info("Request recibido para consultarCliente: {} {}", documentType, documentNumber);
 
-        Client client = clientService.getClient(tipoDocumento, numeroDocumento);
+        Client client = clientService.getClient(documentType, documentNumber);
 
         log.info("Response enviado: {}", client);
         return new ResponseEntity<>(client, HttpStatus.OK);
