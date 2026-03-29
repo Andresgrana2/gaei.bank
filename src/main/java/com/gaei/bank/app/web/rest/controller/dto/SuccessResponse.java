@@ -1,4 +1,4 @@
-package com.gaei.bank.app.controller.dto;
+package com.gaei.bank.app.web.rest.controller.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

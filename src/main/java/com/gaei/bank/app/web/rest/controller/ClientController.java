@@ -1,15 +1,18 @@
-package com.gaei.bank.app.controller;
+package com.gaei.bank.app.web.rest.controller;
 
-import com.gaei.bank.app.controller.dto.ClientRequest;
-import com.gaei.bank.app.controller.dto.SuccessResponse;
+import com.gaei.bank.app.web.rest.controller.dto.ClientRequest;
+import com.gaei.bank.app.web.rest.controller.dto.SuccessResponse;
 import com.gaei.bank.app.mappers.ClientMapper;
 import com.gaei.bank.app.model.Client;
 import com.gaei.bank.app.service.ClientService;
+import com.gaei.bank.app.web.util.OnCreateValid;
+import com.gaei.bank.app.web.util.OnUpdateValid;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,7 +28,7 @@ public class ClientController {
     private final ClientMapper clientMapper;
 
     @PostMapping("/guardarCliente")
-    public ResponseEntity<SuccessResponse> guardarCliente(@Valid @RequestBody ClientRequest clientRequest) {
+    public ResponseEntity<SuccessResponse> guardarCliente(@Validated(OnCreateValid.class)  @RequestBody ClientRequest clientRequest) {
         log.info("Request recibido para guardarCliente: {}", clientRequest);
 
         Client client = clientMapper.clientRequestToClient(clientRequest);
@@ -37,7 +40,7 @@ public class ClientController {
     }
 
     @PostMapping("/actualizarCliente")
-    public ResponseEntity<SuccessResponse> actualizarCliente(@Valid @RequestBody ClientRequest clientRequest) {
+    public ResponseEntity<SuccessResponse> actualizarCliente(@Validated(OnUpdateValid.class) @RequestBody ClientRequest clientRequest) {
         log.info("Request recibido para actualizarCliente: {}", clientRequest);
 
         Client client = clientMapper.clientRequestToClient(clientRequest);
